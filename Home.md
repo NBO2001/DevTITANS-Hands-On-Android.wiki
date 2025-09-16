@@ -10,6 +10,179 @@ Welcome to the DevTITANS-Hands-On-Android wiki!
 > - Tiago Dos Santos de Souza
 > - Adriano Brandão Mourão
 
+## [#5 - List Composable](https://github.com/NBO2001/DevTITANS-Hands-On-Android/issues/8)
+- PR: [#16](https://github.com/NBO2001/DevTITANS-Hands-On-Android/pull/16)
+
+O código fornecido implementa uma tela de edição/adição de senhas (Edit_screen) no aplicativo Android, utilizando Jetpack Compose e Hilt para injeção de dependências. Abaixo está a análise detalhada do código, com foco na funcionalidade, estrutura e relação com a issue #5.
+
+## Estrutura do Código
+### 1. Data Class: EditListState
+
+```kotlin
+data class EditListState(
+    val nameState: String = "",
+    val usernameState: String = "",
+    val passwordState: String = "",
+    val notesState: String = ""
+)
+```
+
+Propósito: Armazena o estado dos campos de entrada (nome, usuário, senha e notas) para a tela de edição.
+Uso: Inicializa os campos com valores passados via argumentos (args.password) ou valores padrão vazios.
+Observação: A classe é simples e eficaz para gerenciar o estado local, mas depende de args.password para preencher os dados iniciais.
+
+### 2. Composable: Edit_screen
+```kotlin
+@Composable
+fun Edit_screen(
+    args: Screen.EditList,
+    appState: PlainTextAppState,
+    viewModel: EditPasswordViewModel = hiltViewModel()
+)
+```
+
+### Parâmetros:
+
+- args: Screen.EditList: Contém informações da senha a ser editada (ou nova senha, se id <= 0).
+appState: PlainTextAppState: Gerencia a navegação do aplicativo (ex.: voltar com appState.back()).
+viewModel: EditPasswordViewModel: ViewModel para salvar os dados no banco de dados, injetado via Hilt.
+
+
+### Funcionalidade:
+
+Usa Scaffold para estruturar a tela com uma barra superior (TopBarComponent) e um corpo com campos de entrada.
+Inicializa o estado com EditListState baseado nos argumentos fornecidos.
+Renderiza quatro campos de entrada (EditInput) para nome, usuário, senha e notas.
+Inclui um botão para salvar as alterações, que cria um objeto PasswordInfo e o passa para o ViewModel.
+
+
+### Observações:
+
+A lógica de salvar (viewModel.savePassword) e voltar (appState.back) é acionada ao clicar no botão "Save".
+A diferenciação entre "Add Password" e "Edit Password" é feita com base em args.password.id > 0.
+
+
+
+### 3. Composable: EditInput
+```kotlin
+@Composable
+fun EditInput(
+    label: String,
+    value: String,
+    onValueChange: (String) -> Unit,
+    inputHeight: Int = 60
+)
+```
+
+Propósito: Componente reutilizável para campos de texto (usando OutlinedTextField).
+Parâmetros:
+
+label: Rótulo do campo (ex.: "Name", "Password").
+value: Valor atual do campo.
+onValueChange: Callback para atualizar o valor.
+inputHeight: Altura personalizável do campo (padrão: 60dp, 120dp para notas).
+
+
+Observação: Simples e eficiente, mas carece de validação de entrada (ex.: senha forte) ou opções de segurança (ex.: ocultar senha).
+
+### 4. Composable: TopBarComponent
+```kotlin
+@Composable
+fun TopBarComponent(
+    title: String,
+    showBackButton: Boolean = false,
+    onBackClick: () -> Unit = {}
+)
+```
+> Propósito: Renderiza a barra superior com título e botão de voltar (se aplicável).
+Funcionalidade:
+
+Usa TopAppBar do Material3 para exibir o título centralizado.
+Mostra um ícone de voltar (ArrowBack) se showBackButton for verdadeiro.
+
+
+> Observação: O uso de Icons.AutoMirrored.Filled.ArrowBack é adequado para suportar layouts RTL (right-to-left).
+
+### Relação com a Issue #5
+Embora a issue #5 mencione a criação de uma lista de senhas com LazyColumn e ListItem, o código fornecido foca na tela de edição/adição de senhas, que é complementar à funcionalidade da lista. Provavelmente, a tela de edição é acionada ao clicar em um item da lista ou no botão flutuante (+) da tela principal. As conexões são:
+
+Integração com Banco de Dados: O EditPasswordViewModel sugere interação com o banco de dados (ex.: Room) para salvar senhas, alinhado com a recuperação de dados mencionada na issue.
+Navegação: O uso de appState.back() indica integração com a navegação do aplicativo, possivelmente voltando para a lista após salvar.
+UI Consistente: A captura de tela da issue mostra uma interface com tema escuro e botão flutuante, sugerindo que o código da tela de edição segue o mesmo padrão de design.
+
+### Pontos Positivos
+
+Boas Práticas do Compose: Uso de Scaffold, estados reativos (remember, mutableStateOf), e componentes reutilizáveis (EditInput, TopBarComponent).
+Injeção de Dependências: Uso de Hilt para o ViewModel, facilitando testes e manutenção.
+Navegação: Integração com PlainTextAppState para gerenciar fluxos de navegação.
+Design Responsivo: Campos ocupam a largura total (fillMaxWidth) e têm espaçamento consistente (padding, spacedBy).
+
+## Possíveis Melhorias
+
+### Segurança de Senhas:
+
+Adicionar opção para ocultar/mostrar a senha no campo EditInput (ex.: usando visualTransformation para mascarar).
+Implementar validação de força de senha antes de salvar.
+
+### Validação de Entrada:
+
+Verificar campos obrigatórios (ex.: name e password) antes de salvar.
+Exibir mensagens de erro para entradas inválidas.
+
+### Feedback ao Usuário:
+
+Adicionar um indicador de carregamento ou toast para confirmar que a senha foi salva.
+
+
+### Acessibilidade:
+
+Incluir contentDescription em todos os elementos interativos para suporte a leitores de tela.
+Ajustar tamanhos de fonte e contraste para melhor legibilidade.
+
+
+### Integração com a Lista:
+
+O código da lista mencionada na issue (com LazyColumn e ListItem) não foi fornecido. Seria útil verificar como a tela de edição se conecta à lista.
+
+
+### Exemplo de Melhoria (Ocultar Senha)
+Para adicionar a funcionalidade de ocultar/mostrar a senha no EditInput:
+```kotlin
+@Composable
+fun EditInput(
+    label: String,
+    value: String,
+    onValueChange: (String) -> Unit,
+    inputHeight: Int = 60,
+    isPassword: Boolean = false
+) {
+    var passwordVisible by remember { mutableStateOf(false) }
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        label = { Text(label) },
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(inputHeight.dp),
+        visualTransformation = if (isPassword && !passwordVisible) PasswordVisualTransformation() else VisualTransformation.None,
+        trailingIcon = {
+            if (isPassword) {
+                IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                    Icon(
+                        imageVector = if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
+                        contentDescription = if (passwordVisible) "Hide password" else "Show password"
+                    )
+                }
+            }
+        }
+    )
+}
+```
+
+Adicione isPassword = true ao chamar EditInput para o campo de senha.
+
+<img width="300" height="700" alt="image" src="https://github.com/user-attachments/assets/792d37a3-5912-4209-b2ad-9edd593e6dc5" />
+
 ## [#6 -Banco de dados das Senhas](https://github.com/NBO2001/DevTITANS-Hands-On-Android/issues/6)
 
 Implementação do banco de dados para a aplicação.
@@ -205,3 +378,8 @@ class ListViewModel @Inject constructor(
 <img width="400" height="900" alt="image" src="https://github.com/user-attachments/assets/d3cd16fc-703a-46b7-99a3-d688540e9b30" />
 
 
+## [#7.1 - EditList Navegação](https://github.com/NBO2001/DevTITANS-Hands-On-Android/issues/15)
+
+<img width="300" height="700" alt="image" src="https://github.com/user-attachments/assets/c28e01ab-5f9a-4152-8f5e-dc7d89e06b28" />
+
+<img width="300" height="700" alt="image" src="https://github.com/user-attachments/assets/67c1f022-85ee-4e27-8978-0a39b3c7fe32" />
