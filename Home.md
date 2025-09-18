@@ -15,8 +15,22 @@ Welcome to the DevTITANS-Hands-On-Android wiki!
 * 2.1 [Login Screen Composable](https://github.com/NBO2001/DevTITANS-Hands-On-Android/pull/4)
 <img width="372" height="850" alt="image" src="https://github.com/user-attachments/assets/ffff7e41-45ac-4700-a73d-935bbd7d5f5d" />
 
-* 2.2 [feat: Add LoginViewModel skeleton]()
+* 2.2 [feat: Add LoginViewModel skeleton](https://github.com/NBO2001/DevTITANS-Hands-On-Android/pull/3)
+
+<img width="889" height="576" alt="image" src="https://github.com/user-attachments/assets/23e083ef-ee69-4a34-8f09-5cdf55633c15" />
+
+
+## [#3 - Preferencias ViewModel](https://github.com/NBO2001/DevTITANS-Hands-On-Android/pull/25)
+
+<img width="322" height="683" alt="image" src="https://github.com/user-attachments/assets/22bd4479-33d8-4538-8a74-67dc5680bf8e" />
+
+<img width="318" height="671" alt="image" src="https://github.com/user-attachments/assets/721e65e5-e765-46fd-8cca-97a1382aff2c" />
+
+<img width="310" height="677" alt="image" src="https://github.com/user-attachments/assets/c239de04-34f8-4b83-9015-084e2659bd36" />
+
+
 ## [#5 - List Composable](https://github.com/NBO2001/DevTITANS-Hands-On-Android/issues/8)
+
 <img width="889" height="576" alt="image" src="https://github.com/user-attachments/assets/d6b49bd4-4ebd-4ccc-899e-43b3a6beb7bc" />
 
 
