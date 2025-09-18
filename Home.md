@@ -29,6 +29,14 @@ Welcome to the DevTITANS-Hands-On-Android wiki!
 <img width="310" height="677" alt="image" src="https://github.com/user-attachments/assets/c239de04-34f8-4b83-9015-084e2659bd36" />
 
 
+## [#4 - Autenticação](https://github.com/NBO2001/DevTITANS-Hands-On-Android/pull/4)
+
+<img width="311" height="648" alt="image" src="https://github.com/user-attachments/assets/ea62a120-4108-4295-95ad-5ea26f36b5af" />
+
+<img width="309" height="681" alt="image" src="https://github.com/user-attachments/assets/aeba5d07-2347-4e3b-b2de-5ee35c220448" />
+
+
+
 ## [#5 - List Composable](https://github.com/NBO2001/DevTITANS-Hands-On-Android/issues/8)
 
 <img width="889" height="576" alt="image" src="https://github.com/user-attachments/assets/d6b49bd4-4ebd-4ccc-899e-43b3a6beb7bc" />
