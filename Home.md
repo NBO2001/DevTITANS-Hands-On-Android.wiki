@@ -10,7 +10,15 @@ Welcome to the DevTITANS-Hands-On-Android wiki!
 > - Tiago Dos Santos de Souza
 > - Adriano Brandão Mourão
 
+## #2 Login Screen Composable
+
+* 2.1 [Login Screen Composable](https://github.com/NBO2001/DevTITANS-Hands-On-Android/pull/4)
+<img width="372" height="850" alt="image" src="https://github.com/user-attachments/assets/ffff7e41-45ac-4700-a73d-935bbd7d5f5d" />
+
+* 2.2 [feat: Add LoginViewModel skeleton]()
 ## [#5 - List Composable](https://github.com/NBO2001/DevTITANS-Hands-On-Android/issues/8)
+<img width="889" height="576" alt="image" src="https://github.com/user-attachments/assets/d6b49bd4-4ebd-4ccc-899e-43b3a6beb7bc" />
+
 
 <img width="300" height="700" alt="image" src="https://github.com/user-attachments/assets/792d37a3-5912-4209-b2ad-9edd593e6dc5" />
 
