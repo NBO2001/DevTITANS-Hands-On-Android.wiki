@@ -10,7 +10,7 @@ Welcome to the DevTITANS-Hands-On-Android wiki!
 > - Tiago Dos Santos de Souza
 > - Adriano Brandão Mourão
 
-## #2 Login Screen Composable
+## #2 Login Screen Composable (Adriano e Tiago)
 
 * 2.1 [Login Screen Composable](https://github.com/NBO2001/DevTITANS-Hands-On-Android/pull/4)
 <img width="372" height="850" alt="image" src="https://github.com/user-attachments/assets/ffff7e41-45ac-4700-a73d-935bbd7d5f5d" />
@@ -20,7 +20,7 @@ Welcome to the DevTITANS-Hands-On-Android wiki!
 <img width="889" height="576" alt="image" src="https://github.com/user-attachments/assets/23e083ef-ee69-4a34-8f09-5cdf55633c15" />
 
 
-## [#3 - Preferencias ViewModel](https://github.com/NBO2001/DevTITANS-Hands-On-Android/pull/25)
+## [#3 - Preferencias ViewModel - Natanael ](https://github.com/NBO2001/DevTITANS-Hands-On-Android/pull/25)
 
 <img width="322" height="683" alt="image" src="https://github.com/user-attachments/assets/22bd4479-33d8-4538-8a74-67dc5680bf8e" />
 
@@ -29,7 +29,7 @@ Welcome to the DevTITANS-Hands-On-Android wiki!
 <img width="310" height="677" alt="image" src="https://github.com/user-attachments/assets/c239de04-34f8-4b83-9015-084e2659bd36" />
 
 
-## [#4 - Autenticação](https://github.com/NBO2001/DevTITANS-Hands-On-Android/pull/4)
+## [#4 - Autenticação - Adriano](https://github.com/NBO2001/DevTITANS-Hands-On-Android/pull/4)
 
 <img width="311" height="648" alt="image" src="https://github.com/user-attachments/assets/ea62a120-4108-4295-95ad-5ea26f36b5af" />
 
@@ -37,14 +37,14 @@ Welcome to the DevTITANS-Hands-On-Android wiki!
 
 
 
-## [#5 - List Composable](https://github.com/NBO2001/DevTITANS-Hands-On-Android/issues/8)
+## [#5 - List Composable - Dayvson](https://github.com/NBO2001/DevTITANS-Hands-On-Android/issues/8)
 
 <img width="889" height="576" alt="image" src="https://github.com/user-attachments/assets/d6b49bd4-4ebd-4ccc-899e-43b3a6beb7bc" />
 
 
 <img width="300" height="700" alt="image" src="https://github.com/user-attachments/assets/792d37a3-5912-4209-b2ad-9edd593e6dc5" />
 
-## [#6 -Banco de dados das Senhas](https://github.com/NBO2001/DevTITANS-Hands-On-Android/issues/6)
+## [#6 -Banco de dados das Senhas - Dayvson](https://github.com/NBO2001/DevTITANS-Hands-On-Android/issues/6)
 
 Implementação do banco de dados para a aplicação.
 
