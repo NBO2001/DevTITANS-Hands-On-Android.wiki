@@ -421,6 +421,6 @@ Adicione isPassword = true ao chamar EditInput para o campo de senha.
 - Botão de voltar desabilitado na view de listagem de senhas.
 - Adicionei menssagem Toast.
 
-<img width="889" height="576" alt="image" src="https://github.com/user-attachments/assets/0ac8b630-8b19-4b77-861b-6356a3287321" />
+<img width="372" height="850" alt="image" src="https://github.com/user-attachments/assets/0ac8b630-8b19-4b77-861b-6356a3287321" />
 
 Fixes:  #18
