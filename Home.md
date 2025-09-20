@@ -414,3 +414,13 @@ Adicione isPassword = true ao chamar EditInput para o campo de senha.
 <img width="300" height="700" alt="image" src="https://github.com/user-attachments/assets/c28e01ab-5f9a-4152-8f5e-dc7d89e06b28" />
 
 <img width="300" height="700" alt="image" src="https://github.com/user-attachments/assets/67c1f022-85ee-4e27-8978-0a39b3c7fe32" />
+
+
+## [#8 - Bugfix: desabilitar botão de voltar para a tela de login - Marcos](https://github.com/NBO2001/DevTITANS-Hands-On-Android/issues/18)
+
+- Botão de voltar desabilitado na view de listagem de senhas.
+- Adicionei menssagem Toast.
+
+<img width="1080" height="2400" alt="image" src="https://github.com/user-attachments/assets/0ac8b630-8b19-4b77-861b-6356a3287321" />
+
+Fixes:  #18
